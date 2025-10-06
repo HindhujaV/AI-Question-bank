@@ -1,46 +1,49 @@
-COMPUTER SCIENCE FUNDAMENTALS
-Course Code: CS101 | Credits: 3 | Duration: 3 hours
+Computer Science Fundamentals - CS101
 
-COURSE OBJECTIVES:
-This course introduces students to fundamental concepts in computer science including programming, data structures, algorithms, and software engineering principles.
+Course Overview:
+This course covers fundamental concepts in computer science including programming, data structures, and algorithms.
 
-UNIT 1: INTRODUCTION TO PROGRAMMING (4 weeks)
-1.1 Basic concepts of programming
-1.2 Variables, data types, and operators
-1.3 Control structures (if-else, loops)
-1.4 Functions and procedures
-1.5 Debugging and testing
+Unit 1: Introduction to Programming
+- Basic concepts of programming
+- Variables, data types, and operators
+- Control structures (if-else, loops)
+- Functions and procedures
+- Object-oriented programming concepts
 
-UNIT 2: DATA STRUCTURES (4 weeks)
-2.1 Arrays and linked lists
-2.2 Stacks and queues
-2.3 Trees and graphs
-2.4 Hash tables
-2.5 Performance analysis
+Unit 2: Data Structures
+- Arrays and linked lists
+- Stacks and queues
+- Trees and graphs
+- Hash tables
+- Sorting and searching algorithms
 
-UNIT 3: ALGORITHMS (4 weeks)
-3.1 Sorting algorithms (bubble, quick, merge)
-3.2 Searching algorithms (linear, binary)
-3.3 Time and space complexity
-3.4 Dynamic programming
-3.5 Greedy algorithms
+Unit 3: Algorithms
+- Sorting algorithms (bubble, quick, merge)
+- Searching algorithms (linear, binary)
+- Time and space complexity
+- Dynamic programming
+- Greedy algorithms
 
-UNIT 4: OBJECT-ORIENTED PROGRAMMING (4 weeks)
-4.1 Classes and objects
-4.2 Inheritance and polymorphism
-4.3 Encapsulation and abstraction
-4.4 Design patterns
-4.5 Exception handling
+Unit 4: Database Systems
+- Relational database concepts
+- SQL queries
+- Database design
+- Normalization
+- Transaction management
 
-UNIT 5: DATABASE SYSTEMS (4 weeks)
-5.1 Relational database concepts
-5.2 SQL queries and operations
-5.3 Database design and normalization
-5.4 Transaction management
-5.5 Database security
+Unit 5: Software Engineering
+- Software development lifecycle
+- Requirements analysis
+- System design
+- Testing and debugging
+- Project management
 
-ASSESSMENT:
-- Mid-term exam: 30%
-- Final exam: 40%
+Assessment:
+- Mid-term examination: 30%
+- Final examination: 50%
 - Assignments: 20%
-- Lab work: 10%
+
+Textbooks:
+1. Introduction to Algorithms by Cormen
+2. Database System Concepts by Silberschatz
+3. Software Engineering by Sommerville
