@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Question Paper Generator - Project Overview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2196F3, #21CBF3);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            background: #fafafa;
+        }
+        
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .project-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-left: 4px solid #2196F3;
+        }
+        
+        .project-card h3 {
+            color: #2196F3;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .project-card p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #2196F3, #21CBF3);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .status-success {
+            background: #e8f5e8;
+            color: #4CAF50;
+        }
+        
+        .status-warning {
+            background: #fff3e0;
+            color: #FF9800;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .feature {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid #4CAF50;
+        }
+        
+        .feature h4 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .feature p {
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AI Question Paper Generator</h1>
+            <p>Complete Mobile & Web Application Suite</p>
+        </div>
+        
+        <div class="content">
+            <!-- Project Overview -->
+            <div class="section">
+                <h2>Project Overview</h2>
+                <p>This is a comprehensive AI-powered question paper generation system with multiple interfaces:</p>
+                
+                <div class="project-grid">
+                    <div class="project-card">
+                        <h3>Backend API</h3>
+                        <p>FastAPI-based REST API with AI question generation, file processing, and document creation.</p>
+                        <span class="status status-success">Running</span>
+                        <br><br>
+                        <a href="http://localhost:8000/docs" class="btn" target="_blank">View API Docs</a>
+                        <a href="http://localhost:8000/health" class="btn btn-success" target="_blank">Health Check</a>
+                    </div>
+                    
+                    <div class="project-card">
+                        <h3>Mobile Interface</h3>
+                        <p>Browser-based mobile app for uploading syllabus, defining patterns, and generating questions.</p>
+                        <span class="status status-success">Ready</span>
+                        <br><br>
+                        <a href="mobile_interface_with_download.html" class="btn" target="_blank">Open Mobile App</a>
+                    </div>
+                    
+                    <div class="project-card">
+                        <h3>Android Native</h3>
+                        <p>Complete Android Studio project with Kotlin, Jetpack Compose, and API integration.</p>
+                        <span class="status status-warning">Ready for Android Studio</span>
+                        <br><br>
+                        <a href="mobile_apps/android_native/" class="btn btn-warning" target="_blank">Open in Android Studio</a>
+                    </div>
+                    
+                    <div class="project-card">
+                        <h3>React Native</h3>
+                        <p>Cross-platform mobile app with navigation, file upload, and question generation.</p>
+                        <span class="status status-warning">Ready for Development</span>
+                        <br><br>
+                        <a href="mobile_apps/react_native/" class="btn btn-warning" target="_blank">Open React Native</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Features -->
+            <div class="section">
+                <h2>Key Features</h2>
+                <div class="features">
+                    <div class="feature">
+                        <h4>AI Question Generation</h4>
+                        <p>Intelligent question creation using NLP and machine learning</p>
+                    </div>
+                    <div class="feature">
+                        <h4>File Upload Support</h4>
+                        <p>Upload PDF and text files containing syllabus content</p>
+                    </div>
+                    <div class="feature">
+                        <h4>Pattern Definition</h4>
+                        <p>Customize question paper structure and requirements</p>
+                    </div>
+                    <div class="feature">
+                        <h4>Document Generation</h4>
+                        <p>Generate professional Word documents (.docx)</p>
+                    </div>
+                    <div class="feature">
+                        <h4>Mobile Responsive</h4>
+                        <p>Optimized for mobile devices and tablets</p>
+                    </div>
+                    <div class="feature">
+                        <h4>Cross-Platform</h4>
+                        <p>Web, Android, and React Native interfaces</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Start -->
+            <div class="section">
+                <h2>Quick Start Guide</h2>
+                <div style="background: white; padding: 25px; border-radius: 8px; border-left: 4px solid #4CAF50;">
+                    <h3 style="color: #4CAF50; margin-bottom: 15px;">Try It Now!</h3>
+                    <ol style="line-height: 1.8; color: #333;">
+                        <li><strong>Open Mobile Interface:</strong> Click "Open Mobile App" above</li>
+                        <li><strong>Upload Syllabus:</strong> Upload a PDF or text file with your syllabus</li>
+                        <li><strong>Define Pattern:</strong> Set question paper structure and requirements</li>
+                        <li><strong>Generate Questions:</strong> Let AI create questions from your syllabus</li>
+                        <li><strong>Download Document:</strong> Get a professional Word document</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- Development -->
+            <div class="section">
+                <h2>Development Options</h2>
+                <div style="background: white; padding: 25px; border-radius: 8px; border-left: 4px solid #FF9800;">
+                    <h3 style="color: #FF9800; margin-bottom: 15px;">For Developers</h3>
+                    <ul style="line-height: 1.8; color: #333;">
+                        <li><strong>Android Studio:</strong> Open <code>mobile_apps/android_native/</code> in Android Studio</li>
+                        <li><strong>React Native:</strong> Run <code>npm install</code> in <code>mobile_apps/react_native/</code></li>
+                        <li><strong>API Development:</strong> Use <code>http://localhost:8000/docs</code> for API testing</li>
+                        <li><strong>Backend Customization:</strong> Modify Python files in the root directory</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

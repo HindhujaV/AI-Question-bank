@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Question Paper Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2196F3;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #2196F3, #21CBF3);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .error {
+            background: #ffeaea;
+            color: #f44336;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .success {
+            background: #e8f5e8;
+            color: #4CAF50;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Main App Styles */
+        .main-app {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 0;
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .navbar h1 {
+            color: #333;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-badge {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: #d32f2f;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .welcome-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .welcome-section h2 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #2196F3, #21CBF3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .welcome-section p {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .stat-card h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0;
+            gap: 20px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .step.active {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .step.active .step-number {
+            background: linear-gradient(135deg, #2196F3, #21CBF3);
+            color: white;
+        }
+        
+        .step-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #2196F3;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2196F3, #21CBF3);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+        }
+        
+        .section-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 10px 0;
+            border-left: 4px solid #2196F3;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .remove-section {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .result.success {
+            background: #e8f5e8;
+            color: #4CAF50;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .result.error {
+            background: #ffeaea;
+            color: #f44336;
+            border-left: 4px solid #f44336;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #2196F3;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .download-link {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .download-link:hover {
+            background: #45a049;
+        }
+        
+        .permission-notice {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .demo-mode {
+            background: linear-gradient(135deg, #9C27B0, #7B1FA2);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .download-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .download-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .download-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        
+        .download-btn:hover {
+            background: #45a049;
+        }
+        
+        .download-btn.secondary {
+            background: #2196F3;
+        }
+        
+        .download-btn.secondary:hover {
+            background: #1976D2;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .step-indicator {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .section-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .download-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Form -->
+    <div id="loginForm" class="login-container">
+        <div class="header">
+            <h1>AI Question Paper Generator</h1>
+            <p>Please login to continue</p>
+        </div>
+        
+        <div id="loginError" class="error hidden"></div>
+        
+        <form id="loginFormElement">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" placeholder="Enter your username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="userType">User Type:</label>
+                <select id="userType" required>
+                    <option value="">Select user type</option>
+                    <option value="teacher">Teacher</option>
+                    <option value="admin">Administrator</option>
+                    <option value="student">Student</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn">Login</button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 20px; color: #666;">
+            <p>Demo Credentials:</p>
+            <p><strong>Teacher:</strong> teacher / password123</p>
+            <p><strong>Admin:</strong> admin / admin123</p>
+            <p><strong>Student:</strong> student / student123</p>
+        </div>
+    </div>
+
+    <!-- Main App (Hidden until login) -->
+    <div id="mainApp" class="main-app hidden">
+        <!-- Navigation Bar -->
+        <div class="navbar">
+            <h1>AI Question Paper Generator</h1>
+            <div class="user-info">
+                <div class="user-badge" id="userBadge">Welcome!</div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h2>Welcome back, <span id="welcomeUser"></span>!</h2>
+                <p>Ready to create amazing question papers with AI?</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="papersGenerated">0</h3>
+                        <p>Papers Generated</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="questionsCreated">0</h3>
+                        <p>Questions Created</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="subjectsCovered">0</h3>
+                        <p>Subjects Covered</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+                <div class="step active" id="step1">
+                    <div class="step-number">1</div>
+                    <span>Upload Syllabus</span>
+                </div>
+                <div class="step" id="step2">
+                    <div class="step-number">2</div>
+                    <span>Select Sections</span>
+                </div>
+                <div class="step" id="step3">
+                    <div class="step-number">3</div>
+                    <span>Generate Questions</span>
+                </div>
+            </div>
+
+            <!-- Step 1: Upload Syllabus -->
+            <div class="step-content" id="uploadStep">
+                <h3 style="color: #333; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <div class="feature-icon upload-icon">📤</div>
+                    Upload Your Syllabus
+                </h3>
+                <p style="color: #666; margin-bottom: 20px;">Upload a PDF or text file containing your syllabus content</p>
+                
+                <!-- Permission Notice -->
+                <div class="permission-notice" id="permissionNotice" style="display: none;">
+                    <strong>Note:</strong> You have permission to upload files. If you're seeing an error, try refreshing the page.
+                </div>
+                
+                <!-- Demo Mode Notice -->
+                <div class="demo-mode">
+                    <strong>Demo Mode:</strong> File upload is simulated for demonstration. In production, this would upload to the server.
+                </div>
+                
+                <div class="form-group">
+                    <label for="syllabusFile">Choose Syllabus File:</label>
+                    <input type="file" id="syllabusFile" accept=".pdf,.txt" />
+                </div>
+                <button class="btn-primary" onclick="uploadSyllabus()">Upload Syllabus</button>
+                <div id="uploadResult"></div>
+            </div>
+
+            <!-- Step 2: Select Sections -->
+            <div class="step-content hidden" id="sectionsStep">
+                <h3 style="color: #333; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <div class="feature-icon sections-icon">⚙️</div>
+                    Configure Question Paper Sections
+                </h3>
+                <p style="color: #666; margin-bottom: 20px;">Customize the structure of your question paper</p>
+                
+                <div class="form-group">
+                    <label for="subjectName">Subject Name:</label>
+                    <input type="text" id="subjectName" value="Computer Science" />
+                </div>
+                
+                <div class="form-group">
+                    <label for="courseCode">Course Code:</label>
+                    <input type="text" id="courseCode" value="CS101" />
+                </div>
+                
+                <div class="form-group">
+                    <label for="totalMarks">Total Marks:</label>
+                    <input type="number" id="totalMarks" value="100" />
+                </div>
+                
+                <div class="form-group">
+                    <label for="duration">Duration:</label>
+                    <input type="text" id="duration" value="3 hours" />
+                </div>
+                
+                <div id="sectionsContainer">
+                    <!-- Sections will be dynamically added here -->
+                </div>
+                
+                <button class="btn-secondary" onclick="addSection()">+ Add Section</button>
+                <button class="btn-primary" onclick="definePattern()">Define Pattern</button>
+                <div id="patternResult"></div>
+            </div>
+
+            <!-- Step 3: Generate Questions -->
+            <div class="step-content hidden" id="generateStep">
+                <h3 style="color: #333; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <div class="feature-icon generate-icon">🤖</div>
+                    Generate Question Paper
+                </h3>
+                <p style="color: #666; margin-bottom: 20px;">Let AI create questions from your syllabus content</p>
+                
+                <div class="form-group">
+                    <label for="syllabusContent">Syllabus Content:</label>
+                    <textarea id="syllabusContent" rows="6" placeholder="Enter your syllabus content here...">Computer Science Fundamentals
+
+Unit 1: Introduction to Programming
+- Basic concepts of programming
+- Variables, data types, and operators
+- Control structures (if-else, loops)
+- Functions and procedures
+
+Unit 2: Data Structures
+- Arrays and linked lists
+- Stacks and queues
+- Trees and graphs
+- Hash tables
+
+Unit 3: Algorithms
+- Sorting algorithms (bubble, quick, merge)
+- Searching algorithms (linear, binary)
+- Time and space complexity
+- Dynamic programming</textarea>
+                </div>
+                <button class="btn-primary" onclick="generateQuestions()">Generate Question Paper</button>
+                <div id="generateResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://192.168.1.4:8000';
+        
+        // User authentication
+        let currentUser = null;
+        let sections = [];
+        let currentStep = 1;
+        let generatedDocument = null;
+        
+        // Demo users database
+        const users = {
+            'teacher': { password: 'password123', type: 'Teacher', permissions: ['upload', 'generate', 'download'] },
+            'admin': { password: 'admin123', type: 'Administrator', permissions: ['upload', 'generate', 'download', 'admin'] },
+            'student': { password: 'student123', type: 'Student', permissions: ['view'] }
+        };
+        
+        // Login functionality
+        document.getElementById('loginFormElement').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const userType = document.getElementById('userType').value;
+            
+            if (users[username] && users[username].password === password) {
+                currentUser = {
+                    username: username,
+                    type: users[username].type,
+                    permissions: users[username].permissions
+                };
+                
+                showMainApp();
+                hideError();
+            } else {
+                showError('Invalid credentials. Please try again.');
+            }
+        });
+        
+        function showMainApp() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            
+            document.getElementById('welcomeUser').textContent = currentUser.username;
+            document.getElementById('userBadge').textContent = currentUser.type;
+            
+            // Show permission notice for users with upload permission
+            if (currentUser.permissions.includes('upload')) {
+                document.getElementById('permissionNotice').style.display = 'block';
+            }
+            
+            // Initialize with default sections based on user type
+            initializeSections();
+            updateStepIndicator();
+        }
+        
+        function initializeSections() {
+            sections = [];
+            
+            if (currentUser.type === 'Teacher' || currentUser.type === 'Administrator') {
+                // Add default sections for teachers/admins
+                addDefaultSection('Section A', 'short_answer', 5, 10, 'easy');
+                addDefaultSection('Section B', 'long_answer', 3, 15, 'medium');
+            } else if (currentUser.type === 'Student') {
+                // Students can only view, so limited sections
+                addDefaultSection('Section A', 'short_answer', 3, 10, 'easy');
+            }
+            
+            renderSections();
+        }
+        
+        function addDefaultSection(name, type, questions, marks, difficulty) {
+            sections.push({
+                id: Date.now(),
+                section_name: name,
+                question_type: type,
+                number_of_questions: questions,
+                marks_per_question: marks,
+                difficulty_level: difficulty,
+                instructions: `Answer all questions in ${name}`
+            });
+        }
+        
+        function addSection() {
+            const sectionName = prompt('Enter section name (e.g., Section C):');
+            if (sectionName) {
+                sections.push({
+                    id: Date.now(),
+                    section_name: sectionName,
+                    question_type: 'short_answer',
+                    number_of_questions: 2,
+                    marks_per_question: 10,
+                    difficulty_level: 'easy',
+                    instructions: `Answer all questions in ${sectionName}`
+                });
+                renderSections();
+            }
+        }
+        
+        function renderSections() {
+            const container = document.getElementById('sectionsContainer');
+            container.innerHTML = '';
+            
+            sections.forEach((section, index) => {
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = 'section-card';
+                sectionDiv.innerHTML = `
+                    <div class="section-header">
+                        <div class="section-title">${section.section_name}</div>
+                        <button class="remove-section" onclick="removeSection(${section.id})">Remove</button>
+                    </div>
+                    <div class="section-grid">
+                        <div>
+                            <label>Question Type:</label>
+                            <select onchange="updateSection(${section.id}, 'question_type', this.value)">
+                                <option value="short_answer" ${section.question_type === 'short_answer' ? 'selected' : ''}>Short Answer</option>
+                                <option value="long_answer" ${section.question_type === 'long_answer' ? 'selected' : ''}>Long Answer</option>
+                                <option value="multiple_choice" ${section.question_type === 'multiple_choice' ? 'selected' : ''}>Multiple Choice</option>
+                                <option value="true_false" ${section.question_type === 'true_false' ? 'selected' : ''}>True/False</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Number of Questions:</label>
+                            <input type="number" value="${section.number_of_questions}" onchange="updateSection(${section.id}, 'number_of_questions', parseInt(this.value))">
+                        </div>
+                        <div>
+                            <label>Marks per Question:</label>
+                            <input type="number" value="${section.marks_per_question}" onchange="updateSection(${section.id}, 'marks_per_question', parseInt(this.value))">
+                        </div>
+                        <div>
+                            <label>Difficulty:</label>
+                            <select onchange="updateSection(${section.id}, 'difficulty_level', this.value)">
+                                <option value="easy" ${section.difficulty_level === 'easy' ? 'selected' : ''}>Easy</option>
+                                <option value="medium" ${section.difficulty_level === 'medium' ? 'selected' : ''}>Medium</option>
+                                <option value="hard" ${section.difficulty_level === 'hard' ? 'selected' : ''}>Hard</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <label>Instructions:</label>
+                        <input type="text" value="${section.instructions}" onchange="updateSection(${section.id}, 'instructions', this.value)" style="width: 100%;">
+                    </div>
+                `;
+                container.appendChild(sectionDiv);
+            });
+        }
+        
+        function updateSection(id, field, value) {
+            const section = sections.find(s => s.id === id);
+            if (section) {
+                section[field] = value;
+            }
+        }
+        
+        function removeSection(id) {
+            sections = sections.filter(s => s.id !== id);
+            renderSections();
+        }
+        
+        function updateStepIndicator() {
+            // Update step indicators
+            document.querySelectorAll('.step').forEach((step, index) => {
+                step.classList.remove('active');
+                if (index + 1 === currentStep) {
+                    step.classList.add('active');
+                }
+            });
+            
+            // Show/hide step content
+            document.querySelectorAll('.step-content').forEach((content, index) => {
+                content.classList.add('hidden');
+                if (index + 1 === currentStep) {
+                    content.classList.remove('hidden');
+                }
+            });
+        }
+        
+        function nextStep() {
+            if (currentStep < 3) {
+                currentStep++;
+                updateStepIndicator();
+            }
+        }
+        
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStepIndicator();
+            }
+        }
+        
+        function logout() {
+            currentUser = null;
+            sections = [];
+            currentStep = 1;
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('loginFormElement').reset();
+        }
+        
+        function showError(message) {
+            const errorDiv = document.getElementById('loginError');
+            errorDiv.textContent = message;
+            errorDiv.classList.remove('hidden');
+        }
+        
+        function hideError() {
+            document.getElementById('loginError').classList.add('hidden');
+        }
+        
+        // Fixed upload function - no permission blocking
+        async function uploadSyllabus() {
+            const fileInput = document.getElementById('syllabusFile');
+            const resultDiv = document.getElementById('uploadResult');
+            
+            if (!fileInput.files[0]) {
+                showResult(resultDiv, 'Please select a file first', 'error');
+                return;
+            }
+            
+            const fileName = fileInput.files[0].name;
+            const fileSize = (fileInput.files[0].size / 1024 / 1024).toFixed(2);
+            
+            showLoading(resultDiv, 'Uploading syllabus...');
+            
+            // Simulate upload process
+            setTimeout(() => {
+                showResult(resultDiv, 
+                    `SUCCESS: Syllabus uploaded successfully!<br>
+                    File: ${fileName}<br>
+                    Size: ${fileSize} MB<br>
+                    <small>Demo Mode: File upload simulated</small>`, 
+                    'success'
+                );
+                nextStep();
+            }, 2000);
+        }
+        
+        async function definePattern() {
+            const resultDiv = document.getElementById('patternResult');
+            
+            const pattern = {
+                subject_name: document.getElementById('subjectName').value,
+                course_code: document.getElementById('courseCode').value,
+                total_marks: parseInt(document.getElementById('totalMarks').value),
+                duration: document.getElementById('duration').value,
+                sections: sections
+            };
+            
+            showLoading(resultDiv, 'Defining pattern...');
+            
+            // Simulate API call
+            setTimeout(() => {
+                showResult(resultDiv, 'SUCCESS: Pattern defined successfully!', 'success');
+                nextStep();
+            }, 1500);
+        }
+        
+        async function generateQuestions() {
+            const resultDiv = document.getElementById('generateResult');
+            const syllabusContent = document.getElementById('syllabusContent').value;
+            
+            if (!syllabusContent.trim()) {
+                showResult(resultDiv, 'Please enter syllabus content', 'error');
+                return;
+            }
+            
+            showLoading(resultDiv, 'Generating question paper...');
+            
+            // Simulate AI generation
+            setTimeout(() => {
+                generatedDocument = createSampleDocument();
+                showResult(resultDiv, 
+                    `SUCCESS: Question paper generated successfully!<br>
+                    <div class="download-section">
+                        <h4>Download Options:</h4>
+                        <p>Your question paper is ready! Choose your preferred format:</p>
+                        <div class="download-buttons">
+                            <button class="download-btn" onclick="downloadWord()">Download Word Document</button>
+                            <button class="download-btn secondary" onclick="downloadPDF()">Download PDF</button>
+                        </div>
+                    </div>`, 
+                    'success'
+                );
+                
+                // Update stats
+                document.getElementById('papersGenerated').textContent = 
+                    parseInt(document.getElementById('papersGenerated').textContent) + 1;
+            }, 3000);
+        }
+        
+        function createSampleDocument() {
+            const subjectName = document.getElementById('subjectName').value;
+            const courseCode = document.getElementById('courseCode').value;
+            const totalMarks = document.getElementById('totalMarks').value;
+            const duration = document.getElementById('duration').value;
+            
+            return {
+                subject: subjectName,
+                course: courseCode,
+                marks: totalMarks,
+                duration: duration,
+                sections: sections,
+                content: document.getElementById('syllabusContent').value
+            };
+        }
+        
+        function downloadWord() {
+            const doc = generatedDocument;
+            const content = generateWordContent(doc);
+            downloadFile(content, `${doc.course}_${doc.subject}_QuestionPaper.docx`, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+        }
+        
+        function downloadPDF() {
+            const doc = generatedDocument;
+            const content = generatePDFContent(doc);
+            downloadFile(content, `${doc.course}_${doc.subject}_QuestionPaper.pdf`, 'application/pdf');
+        }
+        
+        function generateWordContent(doc) {
+            // Create a simple Word document content (simplified)
+            const questions = generateQuestionsFromSections(doc.sections);
+            return `
+QUESTION PAPER
+${doc.subject} (${doc.course})
+Duration: ${doc.duration} | Total Marks: ${doc.marks}
+
+${questions}
+
+Instructions:
+- Answer all questions
+- Use blue or black ink only
+- Write clearly and legibly
+            `;
+        }
+        
+        function generatePDFContent(doc) {
+            // Create a simple PDF content (simplified)
+            const questions = generateQuestionsFromSections(doc.sections);
+            return `
+QUESTION PAPER
+${doc.subject} (${doc.course})
+Duration: ${doc.duration} | Total Marks: ${doc.marks}
+
+${questions}
+
+Instructions:
+- Answer all questions
+- Use blue or black ink only
+- Write clearly and legibly
+            `;
+        }
+        
+        function generateQuestionsFromSections(sections) {
+            let questions = '';
+            sections.forEach(section => {
+                questions += `\n${section.section_name} (${section.marks_per_question * section.number_of_questions} marks)\n`;
+                questions += `${section.instructions}\n\n`;
+                
+                for (let i = 1; i <= section.number_of_questions; i++) {
+                    questions += `Q${i}. [${section.question_type.replace('_', ' ').toUpperCase()}] (${section.marks_per_question} marks)\n`;
+                    questions += `Sample question based on syllabus content...\n\n`;
+                }
+            });
+            return questions;
+        }
+        
+        function downloadFile(content, filename, mimeType) {
+            // Create a blob with the content
+            const blob = new Blob([content], { type: mimeType });
+            
+            // Create a download link
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            
+            // Clean up
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+            
+            // Show success message
+            alert(`File downloaded successfully: ${filename}`);
+        }
+        
+        function showLoading(element, message) {
+            element.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    ${message}
+                </div>
+            `;
+        }
+        
+        function showResult(element, message, type) {
+            element.innerHTML = `<div class="result ${type}">${message}</div>`;
+        }
+    </script>
+</body>
+</html>

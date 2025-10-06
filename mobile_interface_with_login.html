@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Question Paper Generator - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2196F3;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #2196F3, #21CBF3);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .error {
+            background: #ffeaea;
+            color: #f44336;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .success {
+            background: #e8f5e8;
+            color: #4CAF50;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .user-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Form -->
+    <div id="loginForm" class="login-container">
+        <div class="header">
+            <h1>AI Question Paper Generator</h1>
+            <p>Please login to continue</p>
+        </div>
+        
+        <div id="loginError" class="error hidden"></div>
+        
+        <form id="loginFormElement">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" placeholder="Enter your username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="userType">User Type:</label>
+                <select id="userType" required>
+                    <option value="">Select user type</option>
+                    <option value="teacher">Teacher</option>
+                    <option value="admin">Administrator</option>
+                    <option value="student">Student</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn">Login</button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 20px; color: #666;">
+            <p>Demo Credentials:</p>
+            <p><strong>Teacher:</strong> teacher / password123</p>
+            <p><strong>Admin:</strong> admin / admin123</p>
+            <p><strong>Student:</strong> student / student123</p>
+        </div>
+    </div>
+
+    <!-- Main App (Hidden until login) -->
+    <div id="mainApp" class="hidden">
+        <div class="container">
+            <div class="header">
+                <div class="user-info">
+                    <h2>Welcome, <span id="welcomeUser"></span>!</h2>
+                    <p>User Type: <span id="userTypeDisplay"></span></p>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+                <h1>AI Question Paper Generator</h1>
+                <p>Generate professional question papers from syllabus content</p>
+            </div>
+            
+            <div class="content">
+                <!-- Step 1: Upload Syllabus -->
+                <div class="step">
+                    <h3>Step 1: Upload Syllabus</h3>
+                    <div class="form-group">
+                        <label for="syllabusFile">Choose Syllabus File:</label>
+                        <input type="file" id="syllabusFile" accept=".pdf,.txt" />
+                    </div>
+                    <button class="btn" onclick="uploadSyllabus()">Upload Syllabus</button>
+                    <div id="uploadResult"></div>
+                </div>
+                
+                <!-- Step 2: Select Sections -->
+                <div class="step">
+                    <h3>Step 2: Select Question Paper Sections</h3>
+                    
+                    <div class="form-group">
+                        <label for="subjectName">Subject Name:</label>
+                        <input type="text" id="subjectName" value="Computer Science" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="courseCode">Course Code:</label>
+                        <input type="text" id="courseCode" value="CS101" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="totalMarks">Total Marks:</label>
+                        <input type="number" id="totalMarks" value="100" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="duration">Duration:</label>
+                        <input type="text" id="duration" value="3 hours" />
+                    </div>
+                    
+                    <div id="sectionsContainer">
+                        <!-- Sections will be dynamically added here -->
+                    </div>
+                    
+                    <button class="btn" onclick="addSection()">Add Section</button>
+                    <button class="btn" onclick="definePattern()">Define Pattern</button>
+                    <div id="patternResult"></div>
+                </div>
+                
+                <!-- Step 3: Generate Questions -->
+                <div class="step">
+                    <h3>Step 3: Generate Question Paper</h3>
+                    <div class="form-group">
+                        <label for="syllabusContent">Syllabus Content:</label>
+                        <textarea id="syllabusContent" rows="6" placeholder="Enter your syllabus content here...">Computer Science Fundamentals
+
+Unit 1: Introduction to Programming
+- Basic concepts of programming
+- Variables, data types, and operators
+- Control structures (if-else, loops)
+- Functions and procedures
+
+Unit 2: Data Structures
+- Arrays and linked lists
+- Stacks and queues
+- Trees and graphs
+- Hash tables
+
+Unit 3: Algorithms
+- Sorting algorithms (bubble, quick, merge)
+- Searching algorithms (linear, binary)
+- Time and space complexity
+- Dynamic programming</textarea>
+                    </div>
+                    <button class="btn" onclick="generateQuestions()">Generate Question Paper</button>
+                    <div id="generateResult"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://192.168.1.4:8000';
+        
+        // User authentication
+        let currentUser = null;
+        let sections = [];
+        
+        // Demo users database
+        const users = {
+            'teacher': { password: 'password123', type: 'Teacher', permissions: ['upload', 'generate', 'download'] },
+            'admin': { password: 'admin123', type: 'Administrator', permissions: ['upload', 'generate', 'download', 'admin'] },
+            'student': { password: 'student123', type: 'Student', permissions: ['view'] }
+        };
+        
+        // Login functionality
+        document.getElementById('loginFormElement').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const userType = document.getElementById('userType').value;
+            
+            if (users[username] && users[username].password === password) {
+                currentUser = {
+                    username: username,
+                    type: users[username].type,
+                    permissions: users[username].permissions
+                };
+                
+                showMainApp();
+                hideError();
+            } else {
+                showError('Invalid credentials. Please try again.');
+            }
+        });
+        
+        function showMainApp() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            
+            document.getElementById('welcomeUser').textContent = currentUser.username;
+            document.getElementById('userTypeDisplay').textContent = currentUser.type;
+            
+            // Initialize with default sections based on user type
+            initializeSections();
+        }
+        
+        function initializeSections() {
+            sections = [];
+            
+            if (currentUser.type === 'Teacher' || currentUser.type === 'Administrator') {
+                // Add default sections for teachers/admins
+                addDefaultSection('Section A', 'short_answer', 5, 10, 'easy');
+                addDefaultSection('Section B', 'long_answer', 3, 15, 'medium');
+            } else if (currentUser.type === 'Student') {
+                // Students can only view, so limited sections
+                addDefaultSection('Section A', 'short_answer', 3, 10, 'easy');
+            }
+            
+            renderSections();
+        }
+        
+        function addDefaultSection(name, type, questions, marks, difficulty) {
+            sections.push({
+                id: Date.now(),
+                section_name: name,
+                question_type: type,
+                number_of_questions: questions,
+                marks_per_question: marks,
+                difficulty_level: difficulty,
+                instructions: `Answer all questions in ${name}`
+            });
+        }
+        
+        function addSection() {
+            const sectionName = prompt('Enter section name (e.g., Section C):');
+            if (sectionName) {
+                sections.push({
+                    id: Date.now(),
+                    section_name: sectionName,
+                    question_type: 'short_answer',
+                    number_of_questions: 2,
+                    marks_per_question: 10,
+                    difficulty_level: 'easy',
+                    instructions: `Answer all questions in ${sectionName}`
+                });
+                renderSections();
+            }
+        }
+        
+        function renderSections() {
+            const container = document.getElementById('sectionsContainer');
+            container.innerHTML = '';
+            
+            sections.forEach((section, index) => {
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = 'section';
+                sectionDiv.innerHTML = `
+                    <h4>${section.section_name}</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 10px;">
+                        <div>
+                            <label>Question Type:</label>
+                            <select onchange="updateSection(${section.id}, 'question_type', this.value)">
+                                <option value="short_answer" ${section.question_type === 'short_answer' ? 'selected' : ''}>Short Answer</option>
+                                <option value="long_answer" ${section.question_type === 'long_answer' ? 'selected' : ''}>Long Answer</option>
+                                <option value="multiple_choice" ${section.question_type === 'multiple_choice' ? 'selected' : ''}>Multiple Choice</option>
+                                <option value="true_false" ${section.question_type === 'true_false' ? 'selected' : ''}>True/False</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Number of Questions:</label>
+                            <input type="number" value="${section.number_of_questions}" onchange="updateSection(${section.id}, 'number_of_questions', parseInt(this.value))">
+                        </div>
+                        <div>
+                            <label>Marks per Question:</label>
+                            <input type="number" value="${section.marks_per_question}" onchange="updateSection(${section.id}, 'marks_per_question', parseInt(this.value))">
+                        </div>
+                        <div>
+                            <label>Difficulty:</label>
+                            <select onchange="updateSection(${section.id}, 'difficulty_level', this.value)">
+                                <option value="easy" ${section.difficulty_level === 'easy' ? 'selected' : ''}>Easy</option>
+                                <option value="medium" ${section.difficulty_level === 'medium' ? 'selected' : ''}>Medium</option>
+                                <option value="hard" ${section.difficulty_level === 'hard' ? 'selected' : ''}>Hard</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label>Instructions:</label>
+                        <input type="text" value="${section.instructions}" onchange="updateSection(${section.id}, 'instructions', this.value)" style="width: 100%;">
+                    </div>
+                    <button onclick="removeSection(${section.id})" style="background: #f44336; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-top: 10px;">Remove Section</button>
+                `;
+                container.appendChild(sectionDiv);
+            });
+        }
+        
+        function updateSection(id, field, value) {
+            const section = sections.find(s => s.id === id);
+            if (section) {
+                section[field] = value;
+            }
+        }
+        
+        function removeSection(id) {
+            sections = sections.filter(s => s.id !== id);
+            renderSections();
+        }
+        
+        function logout() {
+            currentUser = null;
+            sections = [];
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('loginFormElement').reset();
+        }
+        
+        function showError(message) {
+            const errorDiv = document.getElementById('loginError');
+            errorDiv.textContent = message;
+            errorDiv.classList.remove('hidden');
+        }
+        
+        function hideError() {
+            document.getElementById('loginError').classList.add('hidden');
+        }
+        
+        // API functions (same as before)
+        async function uploadSyllabus() {
+            if (!currentUser || !currentUser.permissions.includes('upload')) {
+                alert('You do not have permission to upload files.');
+                return;
+            }
+            
+            const fileInput = document.getElementById('syllabusFile');
+            const resultDiv = document.getElementById('uploadResult');
+            
+            if (!fileInput.files[0]) {
+                showResult(resultDiv, 'Please select a file first', 'error');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+            
+            showLoading(resultDiv, 'Uploading syllabus...');
+            
+            try {
+                const response = await fetch(`${API_BASE}/upload-syllabus`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult(resultDiv, `SUCCESS: Syllabus uploaded successfully!<br>Topics found: ${data.topics?.length || 0}<br>Key concepts: ${data.key_concepts?.length || 0}`, 'success');
+                } else {
+                    showResult(resultDiv, `ERROR: Upload failed: ${data.detail || 'Unknown error'}`, 'error');
+                }
+            } catch (error) {
+                showResult(resultDiv, `ERROR: Upload failed: ${error.message}`, 'error');
+            }
+        }
+        
+        async function definePattern() {
+            if (!currentUser || !currentUser.permissions.includes('generate')) {
+                alert('You do not have permission to define patterns.');
+                return;
+            }
+            
+            const resultDiv = document.getElementById('patternResult');
+            
+            const pattern = {
+                subject_name: document.getElementById('subjectName').value,
+                course_code: document.getElementById('courseCode').value,
+                total_marks: parseInt(document.getElementById('totalMarks').value),
+                duration: document.getElementById('duration').value,
+                sections: sections
+            };
+            
+            showLoading(resultDiv, 'Defining pattern...');
+            
+            try {
+                const response = await fetch(`${API_BASE}/define-pattern`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(pattern)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult(resultDiv, 'SUCCESS: Pattern defined successfully!', 'success');
+                } else {
+                    showResult(resultDiv, `ERROR: Pattern definition failed: ${data.detail || 'Unknown error'}`, 'error');
+                }
+            } catch (error) {
+                showResult(resultDiv, `ERROR: Pattern definition failed: ${error.message}`, 'error');
+            }
+        }
+        
+        async function generateQuestions() {
+            if (!currentUser || !currentUser.permissions.includes('generate')) {
+                alert('You do not have permission to generate questions.');
+                return;
+            }
+            
+            const resultDiv = document.getElementById('generateResult');
+            const syllabusContent = document.getElementById('syllabusContent').value;
+            
+            if (!syllabusContent.trim()) {
+                showResult(resultDiv, 'Please enter syllabus content', 'error');
+                return;
+            }
+            
+            const pattern = {
+                subject_name: document.getElementById('subjectName').value,
+                course_code: document.getElementById('courseCode').value,
+                total_marks: parseInt(document.getElementById('totalMarks').value),
+                duration: document.getElementById('duration').value,
+                sections: sections
+            };
+            
+            const request = {
+                syllabus_content: syllabusContent,
+                pattern: pattern,
+                subject_name: document.getElementById('subjectName').value,
+                course_code: document.getElementById('courseCode').value,
+                duration: document.getElementById('duration').value,
+                additional_requirements: null
+            };
+            
+            showLoading(resultDiv, 'Generating question paper...');
+            
+            try {
+                const response = await fetch(`${API_BASE}/generate-question-paper`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(request)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    const downloadUrl = `${API_BASE}${data.download_url}`;
+                    showResult(resultDiv, 
+                        `SUCCESS: Question paper generated successfully!<br>
+                        <a href="${downloadUrl}" class="download-link" target="_blank">Download Word Document</a>`, 
+                        'success'
+                    );
+                } else {
+                    showResult(resultDiv, `ERROR: Generation failed: ${data.detail || 'Unknown error'}`, 'error');
+                }
+            } catch (error) {
+                showResult(resultDiv, `ERROR: Generation failed: ${error.message}`, 'error');
+            }
+        }
+        
+        function showLoading(element, message) {
+            element.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    ${message}
+                </div>
+            `;
+        }
+        
+        function showResult(element, message, type) {
+            element.innerHTML = `<div class="result ${type}">${message}</div>`;
+        }
+    </script>
+</body>
+</html>
